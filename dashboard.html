@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Career Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at top,#0f2027,#0b0f1a);
+color:white;
+}
+
+/* layout */
+.dashboard{
+display:flex;
+height:100vh;
+}
+
+/* sidebar */
+.sidebar{
+width:250px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:22px;
+color:#00f7ff;
+font-weight:700;
+margin-bottom:40px;
+}
+
+.menu p{
+margin:18px 0;
+color:#bbb;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu p:hover{
+color:#00f7ff;
+transform:translateX(10px);
+}
+
+/* main */
+.main{
+flex:1;
+padding:40px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.profile{
+background:linear-gradient(45deg,#00f7ff,#0072ff);
+padding:8px 18px;
+border-radius:20px;
+font-size:14px;
+}
+
+/* cards */
+.cards{
+display:flex;
+gap:25px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1;
+min-width:220px;
+background:rgba(255,255,255,0.06);
+padding:25px;
+border-radius:18px;
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:150%;
+height:150%;
+background:linear-gradient(45deg,transparent,rgba(0,255,255,0.3),transparent);
+top:-50%;
+left:-50%;
+transform:rotate(25deg);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 30px rgba(0,255,255,0.4);
+}
+
+.card h3{
+color:#00f7ff;
+margin-bottom:10px;
+font-size:16px;
+}
+
+.card h1{
+font-size:28px;
+}
+
+/* big section */
+.recommend{
+margin-top:40px;
+padding:30px;
+border-radius:20px;
+background:linear-gradient(45deg,#141e30,#243b55);
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+<script>
+function logout(){
+localStorage.clear();
+window.location.href="index.html";
+}
+</script>
+<script>
+fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")
+.then(res=>res.json())
+.then(data=>{
+let list=document.getElementById("jobList");
+
+data.forEach(job=>{
+let li=document.createElement("li");
+li.textContent="🔥 "+job.title;
+list.appendChild(li);
+});
+});
+</script>
+
+
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+<div class="logo">🚀 AI Career</div>
+
+<div class="menu">
+<p>🏠 Dashboard</p>
+<p>👤 Profile</p>
+<p>📄 Resume</p>
+<p>💼 Jobs</p>
+<p>🤖 Interview AI</p>
+<p>⚙ Settings</p>
+</div>
+</div>
+
+<div class="main">
+
+<div class="top">
+<h1>Welcome Tanvi 👋</h1>
+<div class="profile" onclick="logout()" style="cursor:pointer;">🚪 Logout
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Resume Score</h3>
+<h1 id="resumeScore">--</h1>
+</div>
+
+<div class="card">
+<h3>Jobs Matched</h3>
+<h1 id="jobs">--</h1>
+</div>
+
+<div class="card">
+<h3>Skills</h3>
+<h1 id="skillsCard">--</h1>
+</div>
+
+<div class="card">
+<h3>Interviews</h3>
+<h1 id="interviews">--</h1>
+</div>
+
+</div>
+
+<div class="recommend">
+<h2>🔥 AI Recommendation</h2>
+<div class="recommend" style="margin-top:30px;">
+<h2>🤖 AI Interview Questions</h2>
+
+<input type="text" id="roleInput" placeholder="Enter job role (frontend, data analyst)"
+style="padding:10px;width:60%;border-radius:8px;border:none;">
+
+<button onclick="getAI()" style="padding:10px 20px;margin-left:10px;">Generate</button>
+
+<ul id="aiQuestions" style="margin-top:15px;line-height:28px;"></ul>
+</div>
+
+<div class="recommend" style="margin-top:30px;">
+    <div class="recommend" style="margin-top:30px;">
+<h2>💼 Live Job Suggestions</h2>
+
+<ul id="jobList" style="margin-top:15px;line-height:30px;"></ul>
+
+</div>
+
+<h2>📄 Upload Your Resume</h2>
+<div class="recommend" style="margin-top:30px;">
+<h2>🤖 AI Resume Analysis</h2>
+
+<p><b>Detected Skills:</b> <span id="skills">-</span></p>
+<p><b>Suggested Role:</b> <span id="role">-</span></p>
+<p><b>Resume Score:</b> <span id="score">-</span></p>
+
+</div>
+
+
+<input type="file" id="resumeUpload" style="margin-top:15px;color:white;">
+
+<p id="fileName" style="margin-top:10px;color:cyan;"></p>
+
+</div>
+
+<p>Learn React + SQL + Projects to unlock product company jobs.</p>
+</div>
+
+</div>
+</div>
+<script>
+const upload = document.getElementById("resumeUpload");
+const fileName = document.getElementById("fileName");
+
+upload.addEventListener("change", function(){
+let name = upload.files[0].name;
+fileName.textContent = "Uploaded: " + name;
+
+/* fake AI detection */
+let skills = "HTML, CSS";
+let role = "Frontend Developer";
+let score = "75%";
+
+if(name.toLowerCase().includes("data")){
+skills = "SQL, Excel, Python";
+role = "Data Analyst";
+score = "82%";
+}
+
+if(name.toLowerCase().includes("java")){
+skills = "Java, SQL, OOP";
+role = "Software Developer";
+score = "80%";
+}
+
+document.getElementById("skills").textContent = skills;
+document.getElementById("role").textContent = role;
+document.getElementById("score").textContent = score;
+});
+</script>
+<script>
+/* fake API data (like backend) */
+fetch("https://jsonplaceholder.typicode.com/users/1")
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("resumeScore").textContent="88%";
+document.getElementById("jobs").textContent="32";
+document.getElementById("skillsCard").textContent="HTML, JS, SQL";
+document.getElementById("interviews").textContent="6 Ready";
+
+});
+</script>
+<script>
+async function getAI(){
+
+let role=document.getElementById("roleInput").value;
+let list=document.getElementById("aiQuestions");
+
+if(role===""){
+alert("Enter job role");
+return;
+}
+
+list.innerHTML="Generating questions...";
+
+/* WORKING AI API */
+try{
+let response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+"Authorization": "Bearer sk-or-demo-key"
+},
+body: JSON.stringify({
+model: "openai/gpt-3.5-turbo",
+messages: [
+{ role: "user", content: "Give 5 simple interview questions for "+role }
+]
+})
+});
+
+let data = await response.json();
+
+if(!data.choices){
+list.innerHTML="AI not responding. Using backup questions.";
+showBackup(role);
+return;
+}
+
+let text=data.choices[0].message.content;
+
+list.innerHTML="";
+text.split("\n").forEach(q=>{
+if(q.trim()!==""){
+let li=document.createElement("li");
+li.textContent=q;
+list.appendChild(li);
+}
+});
+
+}catch(err){
+showBackup(role);
+}
+
+}
+
+/* backup questions if API fails */
+function showBackup(role){
+let list=document.getElementById("aiQuestions");
+list.innerHTML="";
+
+let questions=[
+"Tell me about yourself",
+"Why do you want "+role+" job?",
+"What skills required for "+role+"?",
+"What is your strength and weakness?",
+"Explain one project you built"
+];
+
+questions.forEach(q=>{
+let li=document.createElement("li");
+li.textContent="👉 "+q;
+list.appendChild(li);
+});
+}
+</script>
+
+
+</body>
+</html>
